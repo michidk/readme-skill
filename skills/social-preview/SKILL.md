@@ -37,6 +37,14 @@ Store the final image beside the README assets, for example `.github/images/soci
 GitHub offers no REST or GraphQL endpoint for uploading a social preview, and the GitHub App cannot set it. The upload happens in the repository's web settings: **Settings → General → Social preview → Edit → Upload an image**, at `https://github.com/OWNER/REPO/settings`. Use one of these, in order:
 
 1. When a browser automation tool attached to the user's logged-in browser is available and the user authorized the change, open the settings page, upload the file through the file input, and confirm the preview updated.
+
+   The input is `#repo-image-file-input`; selecting a file uploads and saves it immediately, with no separate save button. When the tool cannot attach local files, for example over a remote connection, build the file inside the page instead:
+
+   - Send the image base64-encoded in chunks of about 90 KB, appending each to a page variable. A single command-line argument is capped at 128 KB on Linux.
+   - Decode it into a `File` with the right MIME type, put it in a `DataTransfer`, assign `dataTransfer.files` to the input, and dispatch a bubbling `change` event.
+   - Return the file size from the page and compare it with the local file before checking GitHub.
+
+   The settings page keeps updating itself, so a tool that refuses scripts when the page changed after its last observation will keep refusing. Run the script without that comparison only when the script itself checks that it is on `/OWNER/REPO/settings` and that the input exists, and throws otherwise.
 2. Otherwise give the user the absolute path to the image and the settings link, one line per repository.
 
 Do not try other credentials, cookies, or scraping to get around the missing API.
