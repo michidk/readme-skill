@@ -6,7 +6,7 @@ Apply the selected [presentation style](presentation.md). Fancy mode allows rest
 
 ## Compose the opening
 
-A useful branded layout is a centered small logo and project name, one concise description, a short row of navigation links, a compact row of useful verified shields, and one project-specific hero. Keep the body left-aligned. A plain heading remains appropriate when branding is unwanted or no useful visual can be made. Honor an explicit visual request rather than treating optional imagery as permission to skip it.
+A useful branded layout is a centered small logo and project name, one concise description, a short row of navigation links, a compact row of useful verified shields, and one project-specific hero. Keep the body left-aligned. A plain heading remains appropriate when branding is unwanted or no useful visual can be made. Honor an explicit visual request rather than treating optional imagery as permission to skip it. Keep the opening's alignment consistent in every presentation mode: center the whole block (title, description, navigation, badges, hero) or leave all of it left-aligned. Never follow a left-aligned Markdown `#` title with centered navigation, badges or images. When the README is part of a collection, match the alignment its sibling READMEs use.
 
 - Use an existing logo when available, around 48–64 displayed pixels. Do not invent a second mark just to fill a slot. Avoid repeating a logo inside both the title and hero.
 - Keep the description selectable text. Say what the project does and for whom. Add a supporting sentence only if it adds information.
@@ -17,7 +17,7 @@ A useful branded layout is a centered small logo and project name, one concise d
 - Ask the user before documenting a known issue or adding a warning unless they already explicitly requested it. Omit unfinished status, missing-license notices, and absent-release commentary. Do not invent risks or write an internal checklist into the public README.
 - Small decorators are allowed when they aid scanning or match the project's style. Avoid a mandatory emoji on every heading, technology-logo walls, decorative animations, and repeated messages.
 
-In fancy mode, center the whole opening as one block, in this order: logo or icons, `<h1 align="center">`, a bold one-line tagline with at most one supporting sentence, badges, then navigation, followed by the first separator. Do not combine a left-aligned Markdown `#` title with centered badges or images below it. Move longer introductory prose below the separator, left-aligned.
+In fancy mode, center the whole opening as one block, in this order: logo or icons, `<h1 align="center">`, a bold one-line tagline with at most one supporting sentence, badges, then navigation, followed by the first separator. Move longer introductory prose below the separator, left-aligned.
 
 For HTML layout, use GitHub-compatible `h1`, `p align="center"`, `a`, and `img` with explicit width and alt text. Avoid custom CSS, script, or layout that depends on the local preview. Preserve useful anchors when changing a Markdown heading to HTML. Use empty alt text for purely decorative separators and for a decorative logo whose adjacent text already names the project.
 
